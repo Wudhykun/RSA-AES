@@ -40,3 +40,6 @@ out/
 .kotlin
 
 /uploads
+CHAT.md
+codeAssistant.md
+.env

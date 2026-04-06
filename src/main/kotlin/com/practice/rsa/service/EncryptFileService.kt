@@ -82,11 +82,13 @@ class EncryptFileService(var rsaRepository: RsaRepository) {
         val encryptedKey = Base64.getEncoder().encodeToString(encryptedKeyByte)
         val ivBase64 = Base64.getEncoder().encodeToString(iv)
         val fileName = finalPath.toString()
+        val originalFileName = request.uploadFile.originalFilename ?: "file"
 
         return EncryptFileResponse(
             encryptedFilePath= "/rsa/files/$fileName",
             encryptedKey = encryptedKey,
-            initializerVector = ivBase64
+            initializerVector = ivBase64,
+            originalFileName = originalFileName
         )
     }
 }

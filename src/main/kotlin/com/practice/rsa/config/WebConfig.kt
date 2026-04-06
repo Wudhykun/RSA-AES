@@ -8,7 +8,7 @@ import java.nio.file.Path
 @Configuration
 class WebConfig : WebMvcConfigurer {
     override fun addResourceHandlers(registry: ResourceHandlerRegistry) {
-        val uploadPath = Path.of("upload").toAbsolutePath().toUri().toString()
+        val uploadPath = Path.of("uploads").toAbsolutePath().toUri().toString()
 
         registry.addResourceHandler("/rsa/files/**")
             .addResourceLocations(uploadPath)

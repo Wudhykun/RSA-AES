@@ -3,6 +3,7 @@ package com.practice.rsa.controller
 import com.practice.rsa.dto.request.encryptanddecrypt.DecryptFileRequest
 import com.practice.rsa.dto.response.encryptanddecrypt.DecryptFileResponse
 import com.practice.rsa.service.DecryptFileService
+import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
@@ -19,7 +20,8 @@ class DecryptFileController(val decryptFileService: DecryptFileService) {
         @RequestParam("encryptedFilePath") encryptedFilePath: MultipartFile,
         @RequestParam("encryptedKey") encryptedKey: String,
         @RequestParam("initializerVector") initializerVector: String,
-        @RequestParam("privateKey") privateKey: String
+        @RequestParam("privateKey") privateKey: String,
+        @RequestParam("originalFileName") originalFileName: String
     ): ResponseEntity<ByteArray> {
         val request = DecryptFileRequest(
             encryptedFilePath = encryptedFilePath,
@@ -27,6 +29,8 @@ class DecryptFileController(val decryptFileService: DecryptFileService) {
             initializerVector = initializerVector,
             privateKey = privateKey
         )
-        return ResponseEntity.ok(decryptFileService.decryptFile(request))
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"$originalFileName\"")
+            .body(decryptFileService.decryptFile(request))
     }
 }

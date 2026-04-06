@@ -33,6 +33,7 @@ class EncrypFileController(val encryptFileService: EncryptFileService) {
             encryptedFilePath = downloadUrl,
             encryptedKey = result.encryptedKey,
             initializerVector = result.initializerVector,
+            originalFileName = result.originalFileName
         )
     }
 
